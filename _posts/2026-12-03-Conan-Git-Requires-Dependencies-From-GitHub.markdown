@@ -122,7 +122,7 @@ The recipe revision of a git package is the **commit**, and it is what you see i
 
   The second command builds the original commit, even if the branch has advanced since. Committing `conan.lock` to the repository gives the whole project, transitive git requirements included, a precise and reviewable snapshot of the exact commits it was built with.
 
-This is a solid way for an open source project to get reproducible CI and releases. But please keep in mind what it is not: a commit hash guarantees *which source* you build, not that such source will correctly build for the current configurartion neither that the repository will still exist tomorrow, and as we will see, there are no binaries and no copy of the recipe other than the local cache of each machine.
+This is a solid way for an open source project to get reproducible CI and releases. But please keep in mind what it is not: a commit hash guarantees *which source* you build, not that such source will correctly build for the current configuration neither that the repository will still exist tomorrow, and as we will see, there are no binaries and no copy of the recipe other than the local cache of each machine.
 
 
 ## Limitations
