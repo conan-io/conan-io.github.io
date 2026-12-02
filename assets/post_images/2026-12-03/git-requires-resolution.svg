@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 430" width="824" height="430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t">
+<title id="t">How Conan resolves a git requirement, and how to pin it</title>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4cccc"/><stop offset="1" stop-color="#b6d7a8"/></linearGradient>
+</defs>
+<rect width="824" height="430" fill="#ffffff"/>
+<text x="206" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#202124">Where does the recipe come from?</text>
+<text x="620" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#202124">How pinned is it?</text>
+
+<rect x="24" y="46" width="364" height="86" rx="9" fill="#fce5cd" stroke="#e69138" stroke-width="1.3"/>
+<circle cx="48" cy="70" r="13" fill="#1f2329"/><text x="48" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
+<text x="70" y="75" font-size="14" font-weight="700" fill="#202124">Requirement redefined?</text>
+<text x="40" y="98" font-size="12" fill="#5f6368">Editable package, [replace_requires] or</text>
+<text x="40" y="114" font-size="12" fill="#5f6368">[platform_requires] win. git is ignored.</text>
+<line x1="206" y1="132" x2="206" y2="150" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="24" y="152" width="364" height="86" rx="9" fill="#c9daf8" stroke="#6d7a8c" stroke-width="1.3"/>
+<circle cx="48" cy="176" r="13" fill="#1f2329"/><text x="48" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text>
+<text x="70" y="181" font-size="14" font-weight="700" fill="#202124">In the local cache?</text>
+<text x="40" y="204" font-size="12" fill="#5f6368">Used as is, whatever its origin. GitHub is not</text>
+<text x="40" y="220" font-size="12" fill="#5f6368">contacted. git is only a hint.</text>
+<line x1="206" y1="238" x2="206" y2="256" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="24" y="258" width="364" height="86" rx="9" fill="#d9ead3" stroke="#6d8c66" stroke-width="1.3"/>
+<circle cx="48" cy="282" r="13" fill="#1f2329"/><text x="48" y="287" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text>
+<text x="70" y="287" font-size="14" font-weight="700" fill="#202124">Otherwise: clone from GitHub</text>
+<text x="40" y="310" font-size="12" fill="#5f6368">Export the recipe at the given ref. Remotes are</text>
+<text x="40" y="326" font-size="12" fill="#5f6368">never searched, works with --no-remote.</text>
+
+<line x1="420" y1="46" x2="420" y2="344" stroke="#e8eaed"/>
+<rect x="440" y="48" width="12" height="296" rx="6" fill="url(#g)"/>
+<g font-size="12">
+<rect x="464" y="48" width="336" height="44" rx="7" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="476" y="66" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">git="conan-io/conanci_mathlib"</text><text x="476" y="82" fill="#5f6368">Default branch, latest commit</text>
+<rect x="464" y="102" width="336" height="44" rx="7" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="476" y="120" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">git="conan-io/conanci_mathlib@main"</text><text x="476" y="136" fill="#5f6368">A branch: moves with every push</text>
+<rect x="464" y="156" width="336" height="44" rx="7" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="476" y="174" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">git="conan-io/conanci_mathlib@v1.0"</text><text x="476" y="190" fill="#5f6368">A tag: better, but tags can be moved</text>
+<rect x="464" y="210" width="336" height="44" rx="7" fill="#eef7ea" stroke="#6d8c66"/>
+<text x="476" y="228" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">git="conan-io/conanci_mathlib@&lt;commit&gt;"</text><text x="476" y="244" fill="#5f6368">A commit: immutable (or "mathlib/1.0#&lt;commit&gt;")</text>
+<rect x="464" y="264" width="336" height="44" rx="7" fill="#eef7ea" stroke="#6d8c66" stroke-width="1.6"/>
+<text x="476" y="282" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">--lockfile=conan.lock</text><text x="476" y="298" fill="#5f6368">Records mathlib/1.0#&lt;commit&gt; for the whole graph</text>
+</g>
+<text x="464" y="328" font-size="10.5" font-weight="700" fill="#cc4125">LESS REPRODUCIBLE (top)</text>
+<text x="800" y="328" text-anchor="end" font-size="10.5" font-weight="700" fill="#38761d">MORE REPRODUCIBLE (bottom)</text>
+
+<rect x="24" y="364" width="776" height="52" rx="9" fill="#fff8f0" stroke="#e69138" stroke-width="1.3"/>
+<text x="412" y="386" text-anchor="middle" font-size="13" font-weight="700" fill="#b45f06">For open source: a git requirement is only a pointer to a repository</text>
+<text x="412" y="404" text-anchor="middle" font-size="12" fill="#5f6368">No server, no stored binaries, no immutability guarantees. Production: ConanCenter + your own Artifactory server.</text>
+</svg>
