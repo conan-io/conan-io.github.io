@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 470" width="824" height="470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t">
+<title id="t">Conan git requirements resolve directly from GitHub, without a Conan server</title>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+<marker id="arro" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e69138"/></marker>
+</defs>
+<rect width="824" height="470" fill="#ffffff"/>
+<text x="412" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#202124">Dependencies resolved straight from GitHub</text>
+
+<!-- consumer -->
+<rect x="24" y="52" width="236" height="196" rx="10" fill="#f8f9fa" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="40" y="76" font-size="14" font-weight="700" fill="#202124">Your project</text>
+<rect x="38" y="88" width="208" height="92" rx="6" fill="#1f2329"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#e6edf3" xml:space="preserve">
+<text x="46" y="106" fill="#8b949e"># conanfile.py</text>
+<text x="46" y="123">def requirements(self):</text>
+<text x="46" y="140">  self.requires(</text>
+<text x="46" y="157" fill="#7ee787">    "mylib/1.0",</text>
+<text x="46" y="174" fill="#ffa657">    git="myuser/mylib@v1.0")</text>
+</g>
+<text x="40" y="204" font-size="12.5" fill="#5f6368">No remote configured.</text>
+<text x="40" y="222" font-size="12.5" fill="#5f6368">No server, no upload, no</text>
+<text x="40" y="238" font-size="12.5" fill="#5f6368">ConanCenter contribution.</text>
+
+<!-- cache -->
+<rect x="316" y="52" width="196" height="196" rx="10" fill="#c9daf8" fill-opacity="0.45" stroke="#6d7a8c" stroke-width="1.3"/>
+<text x="332" y="76" font-size="14" font-weight="700" fill="#202124">Conan (local cache)</text>
+<g font-size="12.5" fill="#202124">
+<circle cx="338" cy="98" r="9" fill="#1f2329"/><text x="338" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+<text x="354" y="102">Already in cache? Use it</text>
+<circle cx="338" cy="128" r="9" fill="#1f2329"/><text x="338" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+<text x="354" y="132">Else: git clone the repo</text>
+<circle cx="338" cy="158" r="9" fill="#1f2329"/><text x="338" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+<text x="354" y="162">Export conanfile.py;</text>
+<text x="354" y="178">revision = git commit</text>
+<circle cx="338" cy="208" r="9" fill="#1f2329"/><text x="338" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+<text x="354" y="212">Build from source</text>
+<text x="354" y="228">(--build=missing)</text>
+</g>
+
+<!-- github -->
+<rect x="568" y="52" width="232" height="196" rx="10" fill="#f8f9fa" stroke="#9aa0a6" stroke-width="1.3"/>
+<text x="584" y="76" font-size="14" font-weight="700" fill="#202124">github.com</text>
+<rect x="584" y="90" width="200" height="50" rx="7" fill="#d9ead3" stroke="#6d8c66" stroke-width="1.2"/>
+<text x="596" y="110" font-size="13" font-weight="700" fill="#202124">myuser/mylib</text>
+<text x="596" y="128" font-size="11.5" fill="#5f6368">conanfile.py at repo root</text>
+<rect x="584" y="182" width="200" height="50" rx="7" fill="#d9ead3" stroke="#6d8c66" stroke-width="1.2"/>
+<text x="596" y="202" font-size="13" font-weight="700" fill="#202124">myuser/otherlib</text>
+<text x="596" y="220" font-size="11.5" fill="#5f6368">conanfile.py at repo root</text>
+<line x1="610" y1="140" x2="610" y2="180" stroke="#555" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="620" y="157" font-size="10.5" fill="#5f6368">mylib's recipe requires</text>
+<text x="620" y="171" font-size="10.5" fill="#5f6368">otherlib, git="myuser/otherlib"</text>
+
+<!-- arrows -->
+<line x1="262" y1="112" x2="314" y2="112" stroke="#e69138" stroke-width="2" marker-end="url(#arro)"/>
+<text x="288" y="104" text-anchor="middle" font-size="10.5" fill="#b45f06">requires</text>
+<line x1="514" y1="112" x2="566" y2="112" stroke="#555" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="540" y="104" text-anchor="middle" font-size="10.5" fill="#555">git clone</text>
+
+<!-- no server -->
+<rect x="316" y="274" width="484" height="62" rx="10" fill="#f1f3f4" stroke="#bdc1c6" stroke-width="1.3" stroke-dasharray="6 4"/>
+<g fill="#9aa0a6">
+<rect x="334" y="288" width="34" height="9" rx="2"/><rect x="334" y="300" width="34" height="9" rx="2"/><rect x="334" y="312" width="34" height="9" rx="2"/>
+</g>
+<text x="384" y="298" font-size="13.5" font-weight="700" fill="#80868b" text-decoration="line-through">Conan server</text>
+<text x="384" y="318" font-size="12" fill="#80868b">Not involved: nothing to host, nothing to upload, nothing to configure</text>
+<line x1="326" y1="288" x2="376" y2="324" stroke="#cc4125" stroke-width="2.5" opacity="0.8"/>
+<line x1="376" y1="288" x2="326" y2="324" stroke="#cc4125" stroke-width="2.5" opacity="0.8"/>
+
+<!-- result graph -->
+<rect x="24" y="356" width="776" height="96" rx="10" fill="#fff8f0" stroke="#e69138" stroke-width="1.3"/>
+<text x="40" y="380" font-size="14" font-weight="700" fill="#b45f06">The resulting graph</text>
+<rect x="40" y="394" width="130" height="40" rx="7" fill="#d9ead3" stroke="#6d8c66" stroke-width="1.2"/>
+<text x="105" y="411" text-anchor="middle" font-size="13" font-weight="600" fill="#202124">your project</text>
+<text x="105" y="426" text-anchor="middle" font-size="10.5" fill="#5f6368">consumer</text>
+<line x1="170" y1="414" x2="226" y2="414" stroke="#555" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="228" y="394" width="190" height="40" rx="7" fill="#c9daf8" stroke="#6d7a8c" stroke-width="1.2"/>
+<text x="323" y="411" text-anchor="middle" font-size="13" font-weight="600" fill="#202124">mylib/1.0</text>
+<text x="323" y="426" text-anchor="middle" font-size="10.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5f6368">#&lt;git commit&gt;</text>
+<line x1="418" y1="414" x2="474" y2="414" stroke="#555" stroke-width="1.3" marker-end="url(#arr)"/>
+<rect x="476" y="394" width="190" height="40" rx="7" fill="#c9daf8" stroke="#6d7a8c" stroke-width="1.2"/>
+<text x="571" y="411" text-anchor="middle" font-size="13" font-weight="600" fill="#202124">otherlib/2.0</text>
+<text x="571" y="426" text-anchor="middle" font-size="10.5" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#5f6368">#&lt;git commit&gt;</text>
+<text x="684" y="408" font-size="11.5" fill="#5f6368">Transitive: each repo is</text>
+<text x="684" y="424" font-size="11.5" fill="#5f6368">cloned once, then cached</text>
+</svg>
