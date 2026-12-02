@@ -45,7 +45,7 @@ mylib/1.0: Exported: mylib/1.0#<commit>
 The second time you run it, the recipe is already in the cache and GitHub is not contacted at all.
 
 <p>
-    <a href="{{ site.baseurl }}/assets/post_images/2026-12-02/git-requires-flow.svg" target="_blank"><img style="display: block; margin-left: auto; margin-right: auto;" src="{{ site.baseurl }}/assets/post_images/2026-12-02/git-requires-flow.svg" alt="Diagram: a project declares a requirement with the git argument, Conan clones the repository from GitHub, exports the recipe with the git commit as revision and builds from source, while the Conan server box is crossed out as not involved" width="100%"/></a>
+    <a href="{{ site.baseurl }}/assets/post_images/2026-12-03/git-requires-flow.svg" target="_blank"><img style="display: block; margin-left: auto; margin-right: auto;" src="{{ site.baseurl }}/assets/post_images/2026-12-03/git-requires-flow.svg" alt="Diagram: a project declares a requirement with the git argument, Conan clones the repository from GitHub, exports the recipe with the git commit as revision and builds from source, while the Conan server box is crossed out as not involved" width="100%"/></a>
 </p>
 
 This is how it works under the hood:
@@ -85,7 +85,7 @@ One design decision is important to understand: the requirement is still `mylib/
 3. **The Git repository**, only if it is not in the cache. Conan clones it and exports the recipe. Remotes are not used to find the recipe, even if one of them has `mylib/1.0`.
 
 <p>
-    <a href="{{ site.baseurl }}/assets/post_images/2026-12-02/git-requires-resolution.svg" target="_blank"><img style="display: block; margin-left: auto; margin-right: auto;" src="{{ site.baseurl }}/assets/post_images/2026-12-02/git-requires-resolution.svg" alt="Left: the resolution order of a git requirement, first redefinitions such as editables or replace_requires, then the local cache, then cloning from GitHub. Right: a scale of pinning from the default branch, to a branch, a tag, a commit and a lockfile" width="100%"/></a>
+    <a href="{{ site.baseurl }}/assets/post_images/2026-12-03/git-requires-resolution.svg" target="_blank"><img style="display: block; margin-left: auto; margin-right: auto;" src="{{ site.baseurl }}/assets/post_images/2026-12-03/git-requires-resolution.svg" alt="Left: the resolution order of a git requirement, first redefinitions such as editables or replace_requires, then the local cache, then cloning from GitHub. Right: a scale of pinning from the default branch, to a branch, a tag, a commit and a lockfile" width="100%"/></a>
 </p>
 
 A direct consequence is that changing the ref in your `conanfile.py` (say, from `@v1` to `@v2`) has no effect while the recipe is in the cache. You need `--update` or `conan remove "mylib/1.0" -c` to make Conan look at the repository again.
