@@ -30,15 +30,15 @@
 <rect x="440" y="48" width="12" height="296" rx="6" fill="url(#g)"/>
 <g font-size="12">
 <rect x="464" y="48" width="336" height="44" rx="7" fill="#f8f9fa" stroke="#dadce0"/>
-<text x="476" y="66" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">git="myuser/mylib"</text><text x="476" y="82" fill="#5f6368">Default branch, latest commit</text>
+<text x="476" y="66" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">git="conan-io/conanci_mathlib"</text><text x="476" y="82" fill="#5f6368">Default branch, latest commit</text>
 <rect x="464" y="102" width="336" height="44" rx="7" fill="#f8f9fa" stroke="#dadce0"/>
-<text x="476" y="120" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">git="myuser/mylib@main"</text><text x="476" y="136" fill="#5f6368">A branch: moves with every push</text>
+<text x="476" y="120" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">git="conan-io/conanci_mathlib@main"</text><text x="476" y="136" fill="#5f6368">A branch: moves with every push</text>
 <rect x="464" y="156" width="336" height="44" rx="7" fill="#f8f9fa" stroke="#dadce0"/>
-<text x="476" y="174" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">git="myuser/mylib@v1.0"</text><text x="476" y="190" fill="#5f6368">A tag: better, but tags can be moved</text>
+<text x="476" y="174" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">git="conan-io/conanci_mathlib@v1.0"</text><text x="476" y="190" fill="#5f6368">A tag: better, but tags can be moved</text>
 <rect x="464" y="210" width="336" height="44" rx="7" fill="#eef7ea" stroke="#6d8c66"/>
-<text x="476" y="228" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">git="myuser/mylib@&lt;commit&gt;"</text><text x="476" y="244" fill="#5f6368">A commit: immutable (or "mylib/1.0#&lt;commit&gt;")</text>
+<text x="476" y="228" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">git="conan-io/conanci_mathlib@&lt;commit&gt;"</text><text x="476" y="244" fill="#5f6368">A commit: immutable (or "mathlib/1.0#&lt;commit&gt;")</text>
 <rect x="464" y="264" width="336" height="44" rx="7" fill="#eef7ea" stroke="#6d8c66" stroke-width="1.6"/>
-<text x="476" y="282" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">--lockfile=conan.lock</text><text x="476" y="298" fill="#5f6368">Records mylib/1.0#&lt;commit&gt; for the whole graph</text>
+<text x="476" y="282" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#202124">--lockfile=conan.lock</text><text x="476" y="298" fill="#5f6368">Records mathlib/1.0#&lt;commit&gt; for the whole graph</text>
 </g>
 <text x="464" y="328" font-size="10.5" font-weight="700" fill="#cc4125">LESS REPRODUCIBLE (top)</text>
 <text x="800" y="328" text-anchor="end" font-size="10.5" font-weight="700" fill="#38761d">MORE REPRODUCIBLE (bottom)</text>

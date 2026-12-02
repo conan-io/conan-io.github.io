@@ -28,18 +28,18 @@ class App(ConanFile):
     generators = "CMakeConfigDeps", "CMakeToolchain"
 
     def requirements(self):
-        self.requires("mylib/1.0", git="myuser/mylib")
+        self.requires("mathlib/1.0", git="conan-io/conanci_mathlib")
 ```
 
-The value is `<organization or user>/<repository>`, and the repository is always cloned from `https://github.com/myuser/mylib.git`. Then, as usual:
+You can try this right now: [conan-io/conanci_mathlib](https://github.com/conan-io/conanci_mathlib) is a small C++ library with a `conanfile.py` at the root of its repository, and nothing else. The value of `git` is `<organization or user>/<repository>`, and the repository is always cloned from `https://github.com/conan-io/conanci_mathlib.git`. Then, as usual:
 
 ```bash
 $ conan install . --build=missing
 ...
-mylib/1.0: Not found in local cache, resolving from git remote 'https://github.com/myuser/mylib.git'
+mathlib/1.0: Not found in local cache, resolving from git remote 'https://github.com/conan-io/conanci_mathlib.git'
 ...
-mylib/1.0: Using git commit as the recipe revision: <commit>
-mylib/1.0: Exported: mylib/1.0#<commit>
+mathlib/1.0: Using git commit as the recipe revision: <commit>
+mathlib/1.0: Exported: mathlib/1.0#<commit>
 ```
 
 The second time you run it, the recipe is already in the cache and GitHub is not contacted at all.
@@ -59,14 +59,14 @@ This is how it works under the hood:
 
 For a library author, publishing becomes: add a `conanfile.py` to the root of the repository, and tell people the line to copy. There is no upload step, no account, no review queue. And for consumers, there is nothing to configure either: no `conan remote add`, no credentials, and it even works with `--no-remote`.
 
-Git requirements also **resolve transitively**. The recipe of `mylib` can itself declare its own dependencies from GitHub:
+Git requirements also **resolve transitively**. The `ai` library in [conan-io/conanci_ai](https://github.com/conan-io/conanci_ai) depends on `mathlib`. Today its recipe declares that with a plain `requires = "mathlib/[>=1.0 <2]"`, expecting the package to be in a Conan server. If it wanted to be consumable from GitHub only, the recipe would declare where its dependency lives:
 
 ```python
 def requirements(self):
-    self.requires("otherlib/2.0", git="myuser/otherlib")
+    self.requires("mathlib/[>=1.0 <2]", git="conan-io/conanci_mathlib")
 ```
 
-The consumer doesn't need to change anything. Conan clones each repository once, and later paths to it find it in the cache. This is a very natural way to describe the relationships between open source projects: each project says where its dependencies live, and the whole graph can be resolved starting from a few lines in the final application.
+A consumer would then just write `self.requires("ai/1.0", git="conan-io/conanci_ai")`, which is the case shown in the diagram above, and doesn't need to know anything about `mathlib`. Conan clones each repository once, and later paths to it find it in the cache. This is a very natural way to describe the relationships between open source projects: each project says where its dependencies live, and the whole graph can be resolved starting from a few lines in the final application.
 
 
 ### A natural fit for AI agents
@@ -78,17 +78,17 @@ With git requirements, an agent only needs two things that it can verify by itse
 
 ## The `git` argument is only a hint
 
-One design decision is important to understand: the requirement is still `mylib/1.0`. The `git` argument is not the identity of the package, it is a **hint about where to find it** when Conan doesn't have it. Conan resolves a requirement with a `git` argument in this order:
+One design decision is important to understand: the requirement is still `mathlib/1.0`. The `git` argument is not the identity of the package, it is a **hint about where to find it** when Conan doesn't have it. Conan resolves a requirement with a `git` argument in this order:
 
 1. **Mechanisms that redefine the requirement** win and `git` is ignored: [editable packages](https://docs.conan.io/2/tutorial/developing_packages/editable_packages.html), `[replace_requires]` in a profile that replaces it with a different package, or `[platform_requires]`.
 2. **The local cache**. If the recipe is there, whatever its origin, it is used and the repository is not contacted.
-3. **The Git repository**, only if it is not in the cache. Conan clones it and exports the recipe. Remotes are not used to find the recipe, even if one of them has `mylib/1.0`.
+3. **The Git repository**, only if it is not in the cache. Conan clones it and exports the recipe. Remotes are not used to find the recipe, even if one of them has `mathlib/1.0`.
 
 <p>
     <a href="{{ site.baseurl }}/assets/post_images/2026-12-03/git-requires-resolution.svg" target="_blank"><img style="display: block; margin-left: auto; margin-right: auto;" src="{{ site.baseurl }}/assets/post_images/2026-12-03/git-requires-resolution.svg" alt="Left: the resolution order of a git requirement, first redefinitions such as editables or replace_requires, then the local cache, then cloning from GitHub. Right: a scale of pinning from the default branch, to a branch, a tag, a commit and a lockfile" width="100%"/></a>
 </p>
 
-A direct consequence is that changing the ref in your `conanfile.py` (say, from `@v1` to `@v2`) has no effect while the recipe is in the cache. You need `--update` or `conan remove "mylib/1.0" -c` to make Conan look at the repository again.
+A direct consequence is that changing the ref in your `conanfile.py` (say, from `@v1` to `@v2`) has no effect while the recipe is in the cache. You need `--update` or `conan remove "mathlib/1.0" -c` to make Conan look at the repository again.
 
 ## Choosing the version: branches, tags and commits
 
@@ -96,22 +96,24 @@ The `git` argument accepts an optional ref after an `@`:
 
 | `git=` value | What you get |
 |---|---|
-| `"myuser/mylib"` | The latest commit of the default branch |
-| `"myuser/mylib@main"` | The latest commit of the `main` branch |
-| `"myuser/mylib@v1.0"` | The commit the `v1.0` tag points to |
-| `"myuser/mylib@<commit>"` | That exact commit |
+| `"conan-io/conanci_mathlib"` | The latest commit of the default branch |
+| `"conan-io/conanci_mathlib@main"` | The latest commit of the `main` branch |
+| `"conan-io/conanci_mathlib@v1.0"` | The commit the `v1.0` tag points to |
+| `"conan-io/conanci_mathlib@<commit>"` | That exact commit |
 
-If the recipe declares its own `name` and `version`, they must match the requirement, otherwise Conan raises an error. Take into account that the default branch is usually ahead of the last release: if `main` already says `1.1` and you ask for `mylib/1.0` without a ref, it fails. Use `@v1.0`, or a version range.
+The `conanci_mathlib` repository doesn't have tags, so the `@v1.0` row is only illustrative, while `@main` and a commit work with it as they are.
 
-Version ranges are supported too, `self.requires("mylib/[>=1.0 <2]", git="myuser/mylib")`, with a caveat: the range doesn't choose among several versions. The repository at the given ref provides exactly one version, and Conan checks that it falls inside the range.
+If the recipe declares its own `name` and `version`, they must match the requirement, otherwise Conan raises an error. Take into account that the default branch is usually ahead of the last release: if `main` already says `1.1` and you ask for `mathlib/1.0` without a ref, it fails. Use `@v1.0`, or a version range.
+
+Version ranges are supported too, `self.requires("mathlib/[>=1.0 <2]", git="conan-io/conanci_mathlib")`, with a caveat: the range doesn't choose among several versions. The repository at the given ref provides exactly one version, and Conan checks that it falls inside the range.
 
 
 ## Reproducibility: pinning commits and lockfiles
 
-The recipe revision of a git package is the **commit**, and it is what you see in the output and in lockfiles, as `mylib/1.0#<commit>`. This gives several ways to make builds reproducible, from loose to strict:
+The recipe revision of a git package is the **commit**, and it is what you see in the output and in lockfiles, as `mathlib/1.0#<commit>`. This gives several ways to make builds reproducible, from loose to strict:
 
 - **Branches and tags are not enough.** Branches move, and tags can be moved too. Only a commit is immutable. Even so, the local cache keeps being used, so a branch ref only fetches new commits when you ask with `--update`.
-- **Use a commit ref**, `git="myuser/mylib@<commit>"`, or pin the revision in the requirement: `self.requires("mylib/1.0#<commit>", git="myuser/mylib")`. In this second case Conan looks for that exact revision in the cache, and falls back to the repository even when a different revision of the same recipe is cached, for example one downloaded from a remote. Defining both a revision and a ref is an error.
+- **Use a commit ref**, `git="conan-io/conanci_mathlib@<commit>"`, or pin the revision in the requirement: `self.requires("mathlib/1.0#<commit>", git="conan-io/conanci_mathlib")`. In this second case Conan looks for that exact revision in the cache, and falls back to the repository even when a different revision of the same recipe is cached, for example one downloaded from a remote. Defining both a revision and a ref is an error.
 - **Use lockfiles.** A lockfile stores the commit as the recipe revision of every git requirement in the graph:
 
   ```bash
@@ -125,22 +127,11 @@ The recipe revision of a git package is the **commit**, and it is what you see i
 This is a solid way for an open source project to get reproducible CI and releases. But please keep in mind what it is not: a commit hash guarantees *which source* you build, not that such source will correctly build for the current configuration neither that the repository will still exist tomorrow, and as we will see, there are no binaries and no copy of the recipe other than the local cache of each machine.
 
 
-## Limitations
+## Limitations and usage recommendations
 
-The documentation is explicit about what this feature doesn't do, and they are worth knowing:
+There are a few limitations to be aware of. The most important one is that there are **no binaries**: packages are built from source on each machine, as there is nowhere to upload them, and sharing binaries requires a Conan server such as Artifactory. Also, there can be only **one recipe per repository**, a `conanfile.py` at the root. The rest of the limitations are listed in the [Requirements from Git repositories](https://docs.conan.io/2/devops/git_requires.html) documentation.
 
-- **No binaries.** Packages are built from source on each machine. There is nowhere to upload them. To share binaries, you need a Conan server such as Artifactory.
-- **Public GitHub repositories only.** Other hosts and custom URLs are not supported. Conan doesn't manage credentials, it just runs `git clone`, credential management is on the user side.
-- **`git` needs to be installed**, with network access to github.com the first time and on every `--update`. The whole repository is cloned, it is not a shallow clone.
-- **One recipe per repository**, a `conanfile.py` at the root.
-- **`pre_export` and `post_export` hooks do not run** for recipes obtained from repositories, and their `python_requires` are not supported unless they are already in the cache.
-- **The origin is hardcoded** in the recipe. Normally a requirement is an abstract `mylib/1.0` decoupled from where it is stored, which can be changed with the remotes configuration. Here the only way to change the origin is to edit the recipe.
-- **The feature is experimental.** Its syntax and behavior can change in future Conan versions, and these changes are not considered breaking.
-
-
-## Not for production in organizations
-
-A git requirement is only a pointer to a repository. There is no server, no binaries, no control over what is served, and no immutability guarantees. The recipe is Python code that is downloaded from the internet and executed in your machine, with no filter other than the ref used, and without the `pre_export` and `post_export` hooks that an organization might use for policies, signing or scanning.
+Also, a git requirement is only a pointer to a repository. There is no server, no binaries, no control over what is served, and no immutability guarantees. The recipe is Python code that is downloaded from the internet and executed in your machine, with no filter other than the ref used, and without the `pre_export` and `post_export` hooks that an organization might use for policies, signing or scanning.
 
 Companies and organizations typically need to control the origin and lifecycle of third-party dependencies, to have reproducible builds, to scan, audit and sign recipes and packages, and to be protected from external changes and outages. Git requirements are not designed for any of that. For non open source usage and real production usage, **a Conan server such as an Artifactory server is needed**, under your control. Use instead:
 
