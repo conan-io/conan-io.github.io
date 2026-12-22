@@ -88,4 +88,10 @@
   {% if page.url contains "month-archive" %}
      <meta name="robots" content="noindex" />
   {% endif %}
+
+   <!-- Outdated posts stay in search results, but out of AI answers: noarchive for Bing Copilot,
+        nosnippet for Google AI Overviews and AI Mode -->
+  {% if page.deprecated %}
+     <meta name="robots" content="noarchive, nosnippet" />
+  {% endif %}
 </head>
