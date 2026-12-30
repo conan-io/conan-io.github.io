@@ -275,7 +275,8 @@ IMAGE_INSTALL:append = " oled-hello"
 $ bitbake core-image-minimal
 ```
 
-After writing the image to an SD card and booting the board, the application is already there:
+After writing the image to an SD card and booting the board, the application is already there.
+You can access it directly from the terminal on the board with UART or any other method you use to connect to the board, this blog post assumes you have a way to do that.
 
 ```bash
 $ oled-hello
