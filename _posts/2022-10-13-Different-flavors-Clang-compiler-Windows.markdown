@@ -468,7 +468,7 @@ tools.cmake.cmaketoolchain:generator=Visual Studio 17
 But there are a couple of differences:
 
 - It doesn’t need to define the ``PATH`` to the compiler, as it will be using a "Visual Studio" CMake generator
-- The way to say we want the **Visual Studio ClangCL** is ``tools.cmake.cmaketoolchain:generator=Visual Studio 17``: then ``CMakeToolchain`` sets the ``ClangCL`` platform toolset, and Visual Studio knows how to locate everything. For Visual Studio 2026, use ``Visual Studio 18`` and ``compiler.runtime_version=v145``
+- The way to say we want the **Visual Studio ClangCL** is ``tools.cmake.cmaketoolchain:generator=Visual Studio 17``: then ``CMakeToolchain`` sets the ``ClangCL`` platform toolset, and Visual Studio knows how to locate everything. For Visual Studio 2026, use ``Visual Studio 18``, ``compiler.runtime_version=v145`` and the version of the Clang it bundles, which is not the same one: ``compiler.version=22`` at the time of writing
 
 With:
 
