@@ -79,7 +79,7 @@ find_package(stb REQUIRED CONFIG)
 add_executable(oled-hello main.cpp)
 target_link_libraries(oled-hello PRIVATE wiringpi::wiringpi stb::stb)
 
-install(TARGETS oled-hello DESTINATION bin)
+install(TARGETS oled-hello DESTINATION ${CMAKE_INSTALL_BINDIR})
 ```
 
 There is nothing about Yocto in these two files. The code is short too:
@@ -162,8 +162,8 @@ MACHINE = "raspberrypi0-2w-64"
 
 # The display is connected through I2C
 ENABLE_I2C = "1"
-KERNEL_MODULE_AUTOLOAD:rpi += "i2c-dev"
-IMAGE_INSTALL:append = " kernel-module-i2c-bcm2835"
+KERNEL_MODULE_AUTOLOAD:append = " i2c-dev i2c-bcm2835"
+IMAGE_INSTALL:append " i2c-tools libstdc++"
 
 # Conan in the SDK
 IMAGE_CLASSES += "conan-sdk"
