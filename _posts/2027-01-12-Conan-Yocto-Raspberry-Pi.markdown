@@ -22,11 +22,11 @@ To see how that feels in practice, we took a Raspberry Pi Zero 2 W and a small O
 empty folder to an image that contains our application.
 
 <figure class="centered">
-    <img src="{{ site.baseurl }}/assets/post_images/2027-01-12/rpi-zero-oled.webp"
+    <img src="{{ site.baseurl }}/assets/post_images/2027-01-12/circuit.webp"
          style="display: block; margin-left: auto; margin-right: auto;"
-         alt="Raspberry Pi Zero 2 W with an OLED display that reads: Conan, built with Yocto"/>
+         alt="Raspberry Pi Zero 2 W with an OLED display pins connection diagram"/>
     <figcaption style="text-align: center; font-size: 0.9em;">
-        Our application running on the Raspberry Pi Zero 2 W
+        Diagram of the Raspberry Pi Zero 2 W connected to the OLED display
     </figcaption>
 </figure>
 
@@ -288,7 +288,7 @@ on the developer's machine as part of the SDK. What gets installed is a single e
 dependencies already linked into it.
 
 <figure class="centered">
-    <img src="{{ site.baseurl }}/assets/post_images/2027-01-12/oled-result.jpg"
+    <img src="{{ site.baseurl }}/assets/post_images/2027-01-12/rpi-zero-oled.webp"
          style="display: block; margin-left: auto; margin-right: auto;"
          alt="Close-up of the OLED display with the text: Conan, built with Yocto"/>
     <figcaption style="text-align: center; font-size: 0.9em;">
