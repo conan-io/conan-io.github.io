@@ -163,7 +163,7 @@ MACHINE = "raspberrypi0-2w-64"
 # The display is connected through I2C
 ENABLE_I2C = "1"
 KERNEL_MODULE_AUTOLOAD:append = " i2c-dev i2c-bcm2835"
-IMAGE_INSTALL:append " i2c-tools libstdc++"
+IMAGE_INSTALL:append = " i2c-tools libstdc++"
 
 # Conan in the SDK
 IMAGE_CLASSES += "conan-sdk"
