@@ -146,27 +146,27 @@ This is the summary of the runtime dependencies of such executable for the diffe
       <td>Identical runtime than msvc, aims to be binary compatible (same compiler as LLVM/Clang)</td>
     </tr>
     <tr>
-      <td>Msys2 Clang †</td>
-      <td>libc++.dll<br> libunwind.dll</td>
+      <td>Msys2 Clang</td>
+      <td>libc++.dll</td>
       <td>api-ms-win-crt-*.dll</td>
       <td>Depends on the libc++ specific Msys2 Clang library, binary incompatible with msvc one</td>
     </tr>
     <tr>
-      <td>Msys2 MinGW Clang †</td>
-      <td>libstdc++-6.dll</td>
+      <td>Msys2 MinGW Clang</td>
+      <td>libstdc++-6.dll<br> libgcc_s_seh-1.dll</td>
       <td>msvcrt.dll</td>
       <td>Depends on the same stdlib as MinGW gcc compiler, can actually use libstdc++ and libstdc++11 variants. It uses the older msvcrt.dll, which comes in older Windows. Also binary incompatible with msvc.</td>
     </tr>
     <tr>
-      <td>Cygwin Clang †</td>
-      <td>cygstdc++-6.dll</td>
+      <td>Cygwin Clang</td>
+      <td>cygstdc++-6.dll<br> cyggcc_s-seh-1.dll</td>
       <td>cygwin1.dll</td>
       <td>Specific stdlib from cygwin, binary incompatible with both msvc, and msys2 different runtimes.</td>
     </tr>
   </tbody>
 </table>
 
-† Values from the original version of this article (October 2022, with Clang 14, and Clang 8 for Cygwin). The other rows were measured with Visual Studio 2022 17.14 (msvc 19.44), LLVM 23.1.7 and the Clang 19.1.5 of Visual Studio.
+Measured with Visual Studio 2022 17.14 (msvc 19.44 and Clang 19.1.5), LLVM 23.1.7, Msys2 Clang 23.1.8 and Cygwin Clang 22.1.8.
 
 ***
 
@@ -180,7 +180,7 @@ Also, the three **msvc**, **LLVM/Clang** and **Visual Studio ClangCL** compilers
 
 The **Msys2 MinGW Clang** links with the GNU ``libstdc++`` (it can link with ``libstdc++`` or ``libstdc++11``), resulting in a runtime dependency to ``libstdc++-6.dll`` and ``msvcrt.dll``, instead of the ``libc++.dll`` that **Msys2 Clang** uses. It might be worth noting that the ``msvcrt.dll`` is considered to be an older Windows API compared with ``api-ms-win-crt-*.dll``, but also more backwards compatible with older Windows OS versions (7, 8), while the latter only comes by default since Windows 10.
 
-The executables built with the **Cygwin Clang** compiler use the ``cygstdc++-6.dll`` and ``cygwin1.dll`` runtimes when being instructed to use the ``libstdc++`` (or ``libstdc++11``). But they can also be told to use ``libc++``, and that results in using a different runtime, depending on ``cygc++-1.dll, cygc++abi-1.dll, cyggcc_s-seh-1.dll, cygwin1.dll`` instead.
+The executables built with the **Cygwin Clang** compiler use the ``cygstdc++-6.dll`` and ``cygwin1.dll`` runtimes when being instructed to use the ``libstdc++`` (or ``libstdc++11``). But they can also be told to use ``libc++``, and that results in using a different runtime, depending on ``cygc++-1.dll, cyggcc_s-seh-1.dll, cygwin1.dll`` instead.
 
 It is possible for all flavors to statically link the C++ standard libraries statically inside executables, in that case the C++ runtime libraries are no longer an explicit dependency, and only the system runtime will be reported by ``dumpbin``. This can also happen if we build a pure C application. However, this doesn’t mean that we can mix different libraries that depend on different runtimes in our applications, as they will be binary incompatible.
 
@@ -189,7 +189,7 @@ It is possible for all flavors to statically link the C++ standard libraries sta
 
 The runtime libraries used are not the only difference between the different Clang compilers, but there are also ABI differences between the flavors, like the size of some types as ``long double``. It is also very important to note that each flavor will use different preprocessor directives, which can have a very heavy impact on the created binaries, specially for multi-platform, multi-compiler optimized code that will rely on such preprocessor definitions.
 
-Here is a table summarizing some different preprocessor definitions (details on how to reproduce this table are explained below), building for C++17 the first three rows, and for C++14 the rest:
+Here is a table summarizing some different preprocessor definitions (details on how to reproduce this table are explained below), building for C++17:
 
 ***
 
@@ -238,33 +238,31 @@ Here is a table summarizing some different preprocessor definitions (details on 
       <td>Same flags as LLVM/Clang</td>
     </tr>
     <tr>
-      <td>Msys2 Clang †</td>
+      <td>Msys2 Clang</td>
       <td>_M_X64<br> __x86_64__</td>
-      <td>__GNUC__=4<br> __GNUC_MINOR__=2<br> __clang_major__=14</td>
-      <td>__cplusplus=201402</td>
+      <td>__GNUC__=4<br> __GNUC_MINOR__=2<br> __clang_major__=23</td>
+      <td>__cplusplus=201703</td>
       <td>__MINGW32__=1<br> __MINGW64__=1</td>
       <td>The MSVC related flags are replaced with GNU and standard ones</td>
     </tr>
     <tr>
-      <td>Msys2 MinGW Clang †</td>
+      <td>Msys2 MinGW Clang</td>
       <td>_M_X64<br> __x86_64__</td>
-      <td>__GNUC__=4<br> __GNUC_MINOR__=2<br> __clang_major__=14</td>
-      <td>__cplusplus=201402<br> _GLIBCXX_USE_CXX11_ABI=1</td>
+      <td>__GNUC__=4<br> __GNUC_MINOR__=2<br> __clang_major__=23</td>
+      <td>__cplusplus=201703<br> _GLIBCXX_USE_CXX11_ABI=1</td>
       <td>__MINGW32__=1<br> __MINGW64__=1</td>
       <td>Definition of _GLIBCXX_USE_CXX11_ABI evidence the libstdc++/libstdc++11 stdlib</td>
     </tr>
     <tr>
-      <td>Cygwin Clang †</td>
+      <td>Cygwin Clang</td>
       <td>__x86_64__</td>
-      <td>__GNUC__=4<br> __GNUC_MINOR__=2<br> __clang_major__=8</td>
-      <td>__cplusplus=201402</td>
+      <td>__GNUC__=4<br> __GNUC_MINOR__=2<br> __clang_major__=22</td>
+      <td>__cplusplus=201703<br> _GLIBCXX_USE_CXX11_ABI=0</td>
       <td>__CYGWIN__=1</td>
       <td></td>
     </tr>
   </tbody>
 </table>
-
-† Values from the original version of this article (October 2022).
 
 ***
 
@@ -531,18 +529,22 @@ There are some important differences with respect to the previous MSVC-based Cla
 
 - The ``compiler.runtime`` settings are no longer defined. Such runtime settings refer to Windows and MSVC runtime, and are not relevant to the GNU toolchain
 - In Clang and GNU compilers, the stdlib is managed by the ``compiler.libcxx`` which in this case is set to ``libc++``
-- Besides the ``[buildenv]`` PATH pointing to the location of the Clang compiler inside Msys2, it is necessary the equivalent in runtime ``[runenv]``, so when the ``conanfile.py`` executes the executable, it can find the ``libc++.dll`` and ``libunwind.dll`` dynamic libraries. The above compilers runtimes were in the system and automatically picked up.
+- Besides the ``[buildenv]`` PATH pointing to the location of the Clang compiler inside Msys2, it is necessary the equivalent in runtime ``[runenv]``, so when the ``conanfile.py`` executes the executable, it can find the ``libc++.dll`` dynamic library. The above compilers runtimes were in the system and automatically picked up.
 
-The output of ``conan create . -pr=msys2_clang``, as measured in the original version of this article with Clang 14 and C++14:
+When executing the ``conan create`` we should see:
 
 ```sh
+$ conan create . -pr=msys2_clang
+...
 hello/0.1: Hello World Release!
   hello/0.1: _M_X64 defined
   hello/0.1: __x86_64__ defined
-  hello/0.1: __cplusplus201402
+  ...
+  hello/0.1: __cplusplus201703
   hello/0.1: __GNUC__4
   hello/0.1: __GNUC_MINOR__2
-  hello/0.1: __clang_major__14
+  hello/0.1: __clang_major__23
+  hello/0.1: __clang_minor__1
   hello/0.1: __MINGW32__1
   hello/0.1: __MINGW64__1
 ```
@@ -572,6 +574,7 @@ PATH=+(path)C:/msys64/mingw64/bin
 PATH=+(path)C:/msys64/mingw64/bin
 
 [conf]
+tools.build:compiler_executables={"c": "clang", "cpp": "clang++"}
 tools.cmake.cmaketoolchain:generator=Ninja
 
 [tool_requires]
@@ -582,12 +585,32 @@ The main differences with the above **Msys2 Clang** are:
 
 - ``PATH`` points to a different location, the one of MinGW64, not the one of clang
 - ``compiler.libcxx=libstdc++11`` now uses the gcc ``libstdc++`` C++ standard library instead of the ``libc++`` used by **Msys2 Clang**
+- ``tools.build:compiler_executables`` is necessary here: this environment also contains GCC, and CMake picks it first, failing with ``unrecognized command-line option '-stdlib=libstdc++'``
 
-In the original version of this article, the output was the same as the one of **Msys2 Clang**, plus ``_GLIBCXX_USE_CXX11_ABI 1``, indicating the usage of ``libstdc++11``.
+And running ``conan create`` with that profile, will result in:
+
+```sh
+$ conan create . -pr=msys2_mingw_clang
+...
+hello/0.1: Hello World Release!
+  hello/0.1: _M_X64 defined
+  hello/0.1: __x86_64__ defined
+  hello/0.1: _GLIBCXX_USE_CXX11_ABI 1
+  ...
+  hello/0.1: __cplusplus201703
+  hello/0.1: __GNUC__4
+  hello/0.1: __GNUC_MINOR__2
+  hello/0.1: __clang_major__23
+  hello/0.1: __clang_minor__1
+  hello/0.1: __MINGW32__1
+  hello/0.1: __MINGW64__1
+```
+
+Where we can appreciate that everything is the same, except the preprocessor definition ``_GLIBCXX_USE_CXX11_ABI 1`` indicating the usage of ``libstdc++11``.
 
 ### Cygwin Clang
 
-Cygwin itself can be installed from [Cygwin site](https://www.cygwin.com/install.html), and installing Clang compiler inside it, can be done with its GUI installer, selecting the [``clang`` package](https://cygwin.com/packages/summary/clang.html) and clicking on "install" button.
+Cygwin itself can be installed from [Cygwin site](https://www.cygwin.com/install.html), and installing Clang compiler inside it, can be done with its GUI installer, selecting the [``clang``](https://cygwin.com/packages/summary/clang.html), ``gcc-g++`` and ``make`` packages (and ``libc++-devel`` to use ``libc++``) and clicking on "install" button.
 
 The profile used in this case is also similar:
 
@@ -610,6 +633,7 @@ PATH=+(path)C:/cygwin64/bin
 PATH=+(path)C:/cygwin64/bin
 
 [conf]
+tools.build:compiler_executables={"c": "clang", "cpp": "clang++"}
 tools.cmake.cmaketoolchain:generator=Unix Makefiles
 ```
 
@@ -618,9 +642,24 @@ But with some minor changes:
 - The path location of the environments point to the cygwin "bin" folder
 - It is necessary to indicate that ``Unix Makefiles`` are necessary, as the default ``MinGW Makefiles`` will not work
 - The compiler version must match the one installed in cygwin
+- ``compiler_executables`` is necessary too, as CMake would pick GCC
 - The ``compiler.libcxx`` here is ``libstdc++``, but it can also be ``libstdc++11`` and even ``libc++``, resulting in this later case in using different runtime libraries (check the "Different runtimes" section)
 
-In the original version of this article the message printed ``hello/0.1: Hello World Debug!``, instead of ``Release`` like the other flavors, because the common ``NDEBUG`` preprocessor definition was not defined in this environment.
+The result of creating this package shows:
+
+```sh
+$ conan create . -pr=cygwin_clang
+...
+hello/0.1: Hello World Release!
+  hello/0.1: __x86_64__ defined
+  hello/0.1: _GLIBCXX_USE_CXX11_ABI 0
+  hello/0.1: __cplusplus201703
+  hello/0.1: __GNUC__4
+  hello/0.1: __GNUC_MINOR__2
+  hello/0.1: __clang_major__22
+  hello/0.1: __clang_minor__1
+  hello/0.1: __CYGWIN__1
+```
 
 
 ## Building dependencies from source
