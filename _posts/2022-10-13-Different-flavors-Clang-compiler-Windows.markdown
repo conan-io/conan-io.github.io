@@ -3,6 +3,9 @@ layout: post
 comments: false
 title: "Understanding the different flavors of Clang C and C++ compilers in Windows"
 description: "This article will explain the different flavors of Clang C and C++ compiler you might encounter in Windows, and give you some suggestions about which ones might be right for you, together with detailed instructions on how to use them with CMake and Conan."
+deprecated: true
+deprecated_reason: "This post was written for Conan 1.x. There is a newer version for Conan 2."
+deprecated_link: /cpp/conan/clang/windows/cmake/2026/12/29/Clang-and-clang-cl-on-Windows-with-Conan-2.html
 ---
 
 <script type="application/ld+json">
