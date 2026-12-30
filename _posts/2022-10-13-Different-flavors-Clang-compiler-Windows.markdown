@@ -482,7 +482,30 @@ $ conan create . -pr=vs_clang
 
 We will obtain the same output as the above with the **LLVM/Clang** tooling, except for the Clang version. The binary is supposed to be the same when the Clang major version matches (not necessarily bit by bit, check about this in this [non-deterministic builds blog post](https://blog.conan.io/2019/09/02/Deterministic-builds-with-C-C++.html)), as ``compiler.version`` is part of the ``package_id``. The settings regarding the runtime are still necessary, and should match the CMake ``Visual Studio`` generator being used.
 
-A "Visual Studio" generator uses the bundled Clang, not your own LLVM installation. It is possible to define to MSBuild a custom location with a ``Directory.Build.props`` file:
+A "Visual Studio" generator uses the bundled Clang, not your own LLVM installation. To use another one, MSBuild needs two properties, ``LLVMInstallDir`` and ``LLVMToolsVersion``: with only the first one, CMake fails to identify the compiler. You can define them as environment variables in a profile, because MSBuild reads them as properties:
+
+**vs_clang_llvm**
+
+```ini
+include(vs_clang)
+
+[settings]
+compiler.version=23
+
+[buildenv]
+LLVMInstallDir=C:/Program Files/LLVM
+LLVMToolsVersion=23.1.7
+```
+
+```sh
+$ conan create . -pr=vs_clang_llvm
+...
+-- The CXX compiler identification is Clang 23.1.7 with MSVC-like command-line
+```
+
+Remember to set ``compiler.version`` to the version of that Clang. Conan doesn't check it: with ``compiler.version=19`` the build succeeds too, and the package is stored as a Clang 19 one.
+
+The same two properties can also be defined in a ``Directory.Build.props`` file. MSBuild looks for it in the folders above the build folder, and ``conan create`` builds the package inside the Conan cache, so a file next to your sources is used for the ``test_package`` but not for the package:
 
 ```xml
 <Project>
