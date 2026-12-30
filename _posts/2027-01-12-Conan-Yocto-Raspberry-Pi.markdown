@@ -22,7 +22,7 @@ To see how that feels in practice, we took a Raspberry Pi Zero 2 W and a small O
 empty folder to an image that contains our application.
 
 <figure class="centered">
-    <img src="{{ site.baseurl }}/assets/post_images/2027-01-12/rpi-zero-oled.jpg"
+    <img src="{{ site.baseurl }}/assets/post_images/2027-01-12/rpi-zero-oled.webp"
          style="display: block; margin-left: auto; margin-right: auto;"
          alt="Raspberry Pi Zero 2 W with an OLED display that reads: Conan, built with Yocto"/>
     <figcaption style="text-align: center; font-size: 0.9em;">
